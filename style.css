@@ -1,0 +1,324 @@
+:root {
+    --bg-color: #0f0c11;
+    /* Deep dark background */
+    --text-color: #fdf2f8;
+    /* Soft pinkish white */
+    --accent-red: #e31b4b;
+    /* Vibrant crimson */
+    --accent-gold: #d4af37;
+    /* Premium gold */
+    --card-bg: rgba(255, 255, 255, 0.05);
+    --card-border: rgba(255, 255, 255, 0.1);
+    --card-hover-border: var(--accent-red);
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Montserrat', sans-serif;
+    --transition-speed: 0.6s;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-body);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+    background-image:
+        radial-gradient(circle at top right, rgba(227, 27, 75, 0.15), transparent 40%),
+        radial-gradient(circle at bottom left, rgba(212, 175, 55, 0.1), transparent 40%);
+}
+
+#app {
+    width: 100%;
+    max-width: 600px;
+    padding: 2rem;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.stage {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    animation: fadeIn 1s ease-out forwards;
+}
+
+.stage.active {
+    display: flex;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.opacity-0 {
+    opacity: 0;
+}
+
+.title {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(45deg, var(--text-color), var(--accent-red));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0px 4px 15px rgba(227, 27, 75, 0.3);
+}
+
+.subtitle {
+    font-weight: 300;
+    font-size: 1rem;
+    opacity: 0.8;
+    margin-bottom: 3rem;
+}
+
+/* CARDS STAGE */
+.cards-container {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.card {
+    width: 100px;
+    height: 150px;
+    perspective: 1000px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform-style: preserve-3d;
+}
+
+.card.flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--card-border);
+}
+
+.card-front {
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    color: var(--accent-red);
+}
+
+.card-back {
+    background: linear-gradient(135deg, #2a0815, #14050a);
+    transform: rotateY(180deg);
+}
+
+.message {
+    font-size: 1.1rem;
+    color: var(--accent-gold);
+    min-height: 2em;
+    font-style: italic;
+    font-family: var(--font-heading);
+}
+
+.shake {
+    animation: shake 0.5s cubic-bezier(.36, .07, .19, .97) both;
+}
+
+@keyframes shake {
+
+    10%,
+    90% {
+        transform: translate3d(-1px, 0, 0);
+    }
+
+    20%,
+    80% {
+        transform: translate3d(2px, 0, 0);
+    }
+
+    30%,
+    50%,
+    70% {
+        transform: translate3d(-4px, 0, 0);
+    }
+
+    40%,
+    60% {
+        transform: translate3d(4px, 0, 0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* PUZZLE STAGE */
+#puzzle-wrapper {
+    width: 304px;
+    height: 304px;
+    margin: 0 auto 2rem;
+    border: 2px solid var(--card-border);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--card-bg);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+#puzzle-container {
+    width: 300px;
+    height: 300px;
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    grid-template-rows: repeat(3, 100px);
+}
+
+.puzzle-piece {
+    width: 100px;
+    height: 100px;
+    background-image: url('assets/photo.jpg');
+    /* The user's specific image */
+    background-size: 300px 300px;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+}
+
+.puzzle-piece:hover {
+    filter: brightness(1.2);
+}
+
+.puzzle-piece.selected {
+    border: 2px solid var(--accent-red);
+    transform: scale(0.95);
+    box-shadow: 0 0 15px var(--accent-red);
+    z-index: 10;
+}
+
+#puzzle-container.completed .puzzle-piece {
+    border: none;
+    cursor: default;
+    pointer-events: none;
+}
+
+#puzzle-container.completed {
+    box-shadow: 0 0 30px var(--accent-gold);
+    transition: box-shadow 1.5s;
+}
+
+.btn {
+    background: transparent;
+    border: 1px solid var(--accent-red);
+    color: var(--text-color);
+    padding: 0.8rem 2rem;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn:hover {
+    background: var(--accent-red);
+    box-shadow: 0 0 15px var(--accent-red);
+}
+
+/* FINALE STAGE */
+.final-card {
+    background: rgba(20, 10, 15, 0.8);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--accent-red);
+    border-radius: 20px;
+    padding: 3rem 2rem;
+    box-shadow: 0 0 40px rgba(227, 27, 75, 0.2);
+    transform: scale(0.9);
+    transition: all 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.final-card.show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.final-message {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    line-height: 1.4;
+    color: var(--accent-gold);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    margin-top: 2rem;
+}
+
+.flower-container {
+    height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.flower-bloom {
+    width: 120px;
+    height: 120px;
+    background-image: url('assets/flower.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    opacity: 0;
+    transform: scale(0.5) rotate(-20deg);
+    animation: bloomAnim 2.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes bloomAnim {
+    0% {
+        opacity: 0;
+        transform: scale(0.5) rotate(-20deg);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.1) rotate(5deg);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+        filter: drop-shadow(0 0 15px rgba(227, 27, 75, 0.6));
+    }
+}
